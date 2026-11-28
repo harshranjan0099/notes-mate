@@ -83,16 +83,27 @@ function updateEstimate() {
 
   pagesWrap.hidden = !isCustom;
 
-  if (isCustom && Number(pagesInput.value) < 5) {
-    pagesInput.value = 5;
+  const pages = Number(pagesInput.value);
+  const mode = selectedMode();
+
+  if (isCustom && (!pagesInput.value || pages < 5)) {
+    totalPrice.textContent = "₹0";
+    priceExplanation.textContent = "Please enter at least 5 pages.";
+    paymentSummary.textContent = "Minimum 5 pages required.";
+    return;
+  }
+
+  if (isCustom && pages > 50) {
+    totalPrice.textContent = "₹0";
+    priceExplanation.textContent = "Maximum 50 pages allowed.";
+    paymentSummary.textContent = "Please enter up to 50 pages.";
+    return;
   }
 
   const estimate = calculateEstimate();
 
   totalPrice.textContent = `₹${estimate.amount}`;
   priceExplanation.textContent = estimate.note;
-
-  const mode = selectedMode();
 
   paymentSummary.textContent = mode.startsWith("Online")
     ? `Online: 100% advance after quote confirmation · ₹${estimate.amount}`
