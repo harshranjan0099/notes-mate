@@ -65,15 +65,15 @@ function calculateEstimate() {
 
   if (type === "assignment") {
     return {
-      amount: 299,
+      amount: 249,
       note: "One complete assignment."
     };
   }
 
   if (type === "qa") {
     return {
-      amount: 99,
-      note: "Q&A package starting price."
+      amount: 19,
+      note: "Limited time offer."
     };
   }
 }
@@ -82,6 +82,8 @@ function updateEstimate() {
   const isCustom = service.value === "custom";
 
   pagesWrap.hidden = !isCustom;
+  pagesInput.required = isCustom;
+  pagesInput.disabled = !isCustom;
 
   const pages = Number(pagesInput.value);
   const mode = selectedMode();
@@ -137,7 +139,7 @@ orderForm.addEventListener("submit", event => {
     assignment: "Assignment Writing",
     notes: "Notes Writing",
     custom: "Custom Notes Writing",
-    qa: "Questions & Answers Writing"
+    qa: "Lab File Writing"
   };
 
   const estimate = calculateEstimate();
@@ -217,7 +219,5 @@ nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
 }));
 
 document.getElementById("year").textContent = new Date().getFullYear();
-updateEstimate();
-
 updateEstimate();
 
